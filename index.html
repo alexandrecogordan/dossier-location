@@ -15,13 +15,12 @@
 }
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:52px}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:0}
 body{margin:0;background:var(--fond);color:var(--encre);font:400 17px/1.47 -apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif;font-optical-sizing:auto;-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
 ul,ol{list-style:none}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 a{color:var(--lien);text-decoration:none}
-a:hover{text-decoration:underline}
 :focus-visible{outline:3px solid #0071e3;outline-offset:3px}
 .wrap{max-width:1180px;margin-inline:auto;padding-inline:var(--marge)}
 .section{padding-block:clamp(72px,9vw,128px)}
@@ -37,6 +36,9 @@ h3{font-weight:600;font-size:clamp(23px,2.2vw,28px);line-height:1.2;letter-spaci
 .btn:active{transform:scale(.97)}
 .btn.clair{background:#e6e6ea;color:var(--encre)}
 .btn.clair:hover{background:#dadade}
+
+/* Le bouton à suivre porte la même lumière que nos fenêtres */
+.btn.phare{min-height:54px;padding-inline:30px;font-weight:600;font-size:18px;box-shadow:0 0 0 5px rgba(242,214,140,.5)}
 
 /* Navigation */
 .nav{position:sticky;top:0;z-index:5;height:52px}
@@ -61,14 +63,15 @@ h3{font-weight:600;font-size:clamp(23px,2.2vw,28px);line-height:1.2;letter-spaci
 .accueil p{font-size:clamp(19px,1.9vw,24px);line-height:1.4;letter-spacing:-.008em;color:var(--gris);max-width:35em;margin:18px auto 0;text-wrap:balance}
 .scene.vivante .accueil{position:sticky;top:0;min-height:100vh;min-height:100lvh;display:flex;flex-direction:column}
 .scene.vivante .visuel{margin-top:auto}
-.scene.vivante::after{content:"";display:block;height:90vh;height:90svh}
+.scene.vivante::after{content:"";display:block;height:48vh;height:48svh}
 .ciel{position:absolute;inset:0;z-index:-1;contain:strict;will-change:background}
-.titre{position:relative;width:100%}
+.titre{position:relative;z-index:1;width:100%}
 .titre .nocturne{color:#fff}
 .titre .nocturne p{color:#fff}
 .titre .nocturne .btn{background:#fff;color:var(--encre)}
+.titre .nocturne .btn.phare{background:#f7e2ae;box-shadow:0 0 0 5px rgba(247,226,174,.2),0 0 34px rgba(255,223,152,.45)}
 .titre .nocturne .btn.clair{background:rgba(255,255,255,.2);color:#fff}
-.boutons{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:28px}
+.boutons{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px;margin-top:28px}
 .visuel{--h:max(32vw,clamp(330px,44vh,520px));position:relative;flex:none;height:calc(var(--h) + clamp(28px,2vw,36px))}
 .plan{position:absolute;bottom:calc(var(--h) - max(100vw,var(--h)*2000/660)*.33);left:calc(50% - max(100vw,var(--h)*2000/660)/2);width:max(100vw,var(--h)*2000/660);aspect-ratio:2000/660;transform-origin:50% 18%}
 .proche .plan{will-change:transform}
@@ -162,6 +165,23 @@ h3{font-weight:600;font-size:clamp(23px,2.2vw,28px);line-height:1.2;letter-spaci
 .apercu .feuille img.vu{opacity:1}
 .apercu:hover{text-decoration:none}
 .outils{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.vedette{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;position:relative;overflow:hidden;background:#141c33;color:#fff;border-radius:28px}
+.vedette .texte{align-self:center;padding:clamp(28px,4.4vw,60px)}
+.vedette h3{font-size:clamp(28px,3.4vw,44px);line-height:1.1;letter-spacing:-.025em}
+.vedette p{margin-top:10px;font-size:clamp(17px,1.6vw,20px);color:#c3c9d8}
+.vedette .outils{margin-top:28px;gap:16px}
+.vedette .btn.phare{background:#f7e2ae;color:var(--encre);box-shadow:0 0 0 5px rgba(247,226,174,.18),0 0 34px rgba(255,223,152,.32)}
+.vedette .btn.phare:hover{background:#fbecc6}
+.vedette .btn.clair{background:rgba(255,255,255,.16);color:#fff}
+.vedette .btn.clair:hover{background:rgba(255,255,255,.26)}
+.vedette :focus-visible{outline-color:#fff}
+.couverture{position:relative;min-height:330px}
+.couverture img{position:absolute;left:4%;top:clamp(28px,3.4vw,44px);width:min(82%,350px);height:auto;border-radius:8px;box-shadow:0 18px 50px rgba(0,0,0,.45);transition:transform .35s ease-out}
+.vedette:hover .couverture img{transform:translateY(-8px)}
+.vedette.eclaire{animation:eclaire 1.9s ease-out .15s}
+@keyframes eclaire{0%{box-shadow:0 0 0 0 rgba(247,214,130,0)}30%{box-shadow:0 0 0 7px rgba(247,214,130,.85),0 0 70px rgba(255,214,120,.6)}100%{box-shadow:0 0 0 14px rgba(247,214,130,0),0 0 90px rgba(255,214,120,0)}}
+.inter{margin:clamp(48px,5.4vw,72px) 0 20px}
+.inter span{margin-top:3px;font-weight:400;font-size:17px;letter-spacing:0;color:var(--gris)}
 .complet{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px 32px;margin-top:20px}
 .complet p{margin-top:4px}
 
@@ -169,8 +189,17 @@ h3{font-weight:600;font-size:clamp(23px,2.2vw,28px);line-height:1.2;letter-spaci
 .contact{background:var(--blanc);text-align:center}
 .contact h2{margin-inline:auto}
 .contact .carte{background:var(--fond)}
-.tel{display:block;font-weight:600;font-size:clamp(27px,3.3vw,42px);line-height:1.15;letter-spacing:-.03em;color:var(--encre);margin-top:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.mail{display:inline-block;font-size:clamp(14px,4.3vw,17px);padding-block:8px;overflow-wrap:anywhere}
+.copiable{position:relative;width:fit-content;border-radius:16px;transition:background-color .2s,color .2s}
+.tel{display:block;font-weight:600;font-size:clamp(27px,3.3vw,42px);line-height:1.15;letter-spacing:-.03em;color:var(--encre);margin:8px auto 0;padding:6px 18px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mail{display:block;margin-inline:auto;color:var(--gris);font-size:clamp(14px,4.3vw,17px);padding:7px 16px;overflow-wrap:anywhere}
+.copiable::after{content:attr(data-bulle);position:absolute;left:calc(100% + 8px);top:50%;transform:translate(-5px,-50%);padding:5px 12px;border-radius:99px;background:var(--encre);color:#fff;font-weight:500;font-size:14px;line-height:1.35;letter-spacing:0;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}
+@media(hover:hover){
+  .copiable:hover{background:#fff;color:var(--encre)}
+  .copiable:hover::after{opacity:1;transform:translate(0,-50%)}
+}
+.contact{overflow-x:clip}
+@media(hover:none){.copiable::after{display:none}}
+.copiable.fait::after{opacity:1;transform:translate(0,-50%)}
 .contact .boutons{margin-top:16px}
 
 /* Lever du jour sur la page contact */
@@ -203,6 +232,12 @@ h3{font-weight:600;font-size:clamp(23px,2.2vw,28px);line-height:1.2;letter-spaci
   .cartes,.docs{grid-template-columns:minmax(0,1fr)}
   .demo{grid-template-columns:minmax(0,1fr)}
   .apercu{display:none}
+  .doc.actif:not(:hover){background:none}
+  .liste li+li .doc::before{opacity:1!important}
+  .vedette{grid-template-columns:minmax(0,1fr);gap:0}
+  .vedette .texte{padding-bottom:0}
+  .couverture{min-height:230px}
+  .couverture img{left:50%;margin-left:max(-41%,-150px);width:min(82%,300px)}
   .doc img{display:block}
 }
 @media(max-width:560px){
@@ -215,7 +250,8 @@ h3{font-weight:600;font-size:clamp(23px,2.2vw,28px);line-height:1.2;letter-spaci
   .demo .seg button{flex:1 1 auto;padding-inline:4px;white-space:nowrap}
   .schema text{font-size:19px}
   .schema .etq{font-size:17.5px}
-  .boutons .btn{padding-inline:17px;font-size:16px}
+  .boutons .btn{padding-inline:20px;font-size:16px}
+  .vedette .outils .btn{flex:1 1 auto;padding-inline:14px;font-size:17px;white-space:nowrap}
   .docs .seg{width:100%}
   .docs .seg button{flex:1}
   .complet .btn{flex:1}
@@ -223,9 +259,10 @@ h3{font-weight:600;font-size:clamp(23px,2.2vw,28px);line-height:1.2;letter-spaci
   .barre .btn{padding-inline:14px}
 }
 @media(max-width:350px){.nav nav a:not(.btn){display:none}}
-@media(hover:none){.survol{display:none}}
-@media(hover:hover) and (min-width:861px){.toucher{display:none}}
-@media(max-width:860px){.survol{display:none}}
+.inter span{display:block}
+@media(hover:none){.survol,.inter .survol{display:none}}
+@media(hover:hover) and (min-width:861px){.toucher,.inter .toucher{display:none}}
+@media(max-width:860px){.survol,.inter .survol{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -237,7 +274,7 @@ h3{font-weight:600;font-size:clamp(23px,2.2vw,28px);line-height:1.2;letter-spaci
     <nav aria-label="Sections">
       <a class="opt" href="#profils">Profils</a>
       <a class="opt" href="#garantie">Garantie</a>
-      <a href="#documents">Documents</a>
+      <a href="#documents">Dossier</a>
       <a class="btn" href="#contact">Contact</a>
     </nav>
   </div></div>
@@ -251,7 +288,7 @@ h3{font-weight:600;font-size:clamp(23px,2.2vw,28px);line-height:1.2;letter-spaci
     <h1><span>Alexandre et <span class="nb" style="display:inline">Marie-Ange.</span></span><span>Vos prochains locataires.</span></h1>
     <p>Deux cousins qui cherchent un appartement de deux chambres à Paris ou juste à côté, avec une garantie Visale chacun.</p>
     <div class="boutons">
-      <a class="btn" href="#documents">Voir les documents</a>
+      <a class="btn phare" href="#documents">Voir le dossier</a>
       <a class="btn clair" href="#contact">Nous contacter</a>
     </div>
   </div></div>
@@ -264,9 +301,9 @@ h3{font-weight:600;font-size:clamp(23px,2.2vw,28px);line-height:1.2;letter-spaci
 <section class="reperes" aria-label="Notre recherche">
   <dl class="wrap">
     <div><dt>Deux chambres</dt><dd>Meublé ou non</dd></div>
-    <div><dt>1 600 € maximum</dt><dd>Charges comprises</dd></div>
     <div><dt>Janvier 2027</dt><dd>Entrée dès le début du mois</dd></div>
     <div><dt>Durée flexible</dt><dd>À convenir avec vous</dd></div>
+    <div><dt>Garantie Visale</dt><dd>Un visa pour chacun</dd></div>
   </dl>
 </section>
 
@@ -277,8 +314,8 @@ h3{font-weight:600;font-size:clamp(23px,2.2vw,28px);line-height:1.2;letter-spaci
       <article class="carte">
         <h3>Alexandre Cogordan</h3>
         <p class="gris">25 ans, étudiant à ESCP Business School</p>
-        <p class="somme">1 886 €</p>
-        <p class="gris">nets par mois (stage, bourse et aide au logement), vérifiés par DossierFacile en novembre 2026</p>
+        <p class="somme">&#126;1 900 €</p>
+        <p class="gris">nets par mois avec stage, bourse et aide au logement (1 886 € vérifiés par DossierFacile en novembre 2026)</p>
         <dl class="faits">
           <div><dt>Dès janvier</dt><dd>Stage en stratégie groupe chez Edenred, à Issy-les-Moulineaux</dd></div>
           <div><dt>Avant</dt><dd>Stage en finance stratégique chez Procter &amp; Gamble France, et diplôme d'ingénieur de l'ESILV</dd></div>
@@ -287,11 +324,11 @@ h3{font-weight:600;font-size:clamp(23px,2.2vw,28px);line-height:1.2;letter-spaci
       </article>
       <article class="carte">
         <h3>Marie-Ange Vogel</h3>
-        <p class="gris">26 ans, en CDI dès janvier 2027</p>
-        <p class="somme">40 000 €</p>
-        <p class="gris">bruts par an, à partir de sa prise de poste en janvier</p>
+        <p class="gris">26 ans, chargée de projet façades</p>
+        <p class="somme">&#126;40 000 €</p>
+        <p class="gris">bruts par an, soit 3 300 € par mois selon sa promesse d'embauche signée</p>
         <dl class="faits">
-          <div><dt>Dès janvier</dt><dd>CDI chez AR-C, cabinet d'études près de la BnF, à Paris</dd></div>
+          <div><dt>Dès le 11 janvier</dt><dd>CDI chez AR-C, bureau d'études près de la BnF, à Paris</dd></div>
           <div><dt>D'ici là</dt><dd>1 394 € nets par mois, versés par France Travail</dd></div>
           <div><dt>Logement actuel</dt><dd>Hébergée chez sa mère, à Nice</dd></div>
         </dl>
@@ -354,7 +391,19 @@ h3{font-weight:600;font-size:clamp(23px,2.2vw,28px);line-height:1.2;letter-spaci
 
 <section class="section" id="documents">
   <div class="wrap">
-    <h2>Documents. <span class="survol">Survolez pour un aperçu, cliquez pour lire.</span><span class="toucher">Touchez un document pour le lire.</span></h2>
+    <h2>Notre dossier. <span>Tout dans un seul PDF, ou pièce par pièce.</span></h2>
+    <div class="vedette" id="vedette">
+      <div class="texte">
+        <h3>Le dossier complet</h3>
+        <p>Toutes nos pièces réunies et classées, <span class="nb">en 28 pages.</span></p>
+        <div class="outils">
+          <a class="btn phare lire" id="complet" href="Dossier_location_Cogordan_Vogel.pdf" data-title="Dossier complet" data-who="Alexandre et Marie-Ange">Lire le dossier</a>
+          <a class="btn clair" id="telecharger" href="Dossier_location_Cogordan_Vogel.pdf" download="Dossier location Cogordan Vogel.pdf">Télécharger</a>
+        </div>
+      </div>
+      <a class="couverture lire" href="Dossier_location_Cogordan_Vogel.pdf" data-title="Dossier complet" data-who="Alexandre et Marie-Ange" tabindex="-1" aria-hidden="true"><img src="assets/apercus/complet.webp" alt="" width="620" height="877"></a>
+    </div>
+    <h3 class="inter">Pièce par pièce <span class="survol">Survolez pour un aperçu, cliquez pour lire</span><span class="toucher">Touchez un document pour le lire</span></h3>
     <div class="docs">
       <div class="carte gauche">
         <div class="seg" role="tablist" aria-label="Locataire">
@@ -371,6 +420,7 @@ h3{font-weight:600;font-size:clamp(23px,2.2vw,28px);line-height:1.2;letter-spaci
         </ul>
         <ul class="liste" id="lm" role="tabpanel" aria-labelledby="dm">
           <li><a class="doc" href="pieces/ma-01-piece-identite.pdf" data-title="Pièce d&#x27;identité" data-who="Marie-Ange Vogel"><img src="assets/apercus/ma-01-piece-identite.webp" alt="" width="620" height="877" loading="lazy"><span><b>Pièce d&#x27;identité</b><small>Carte nationale d&#x27;identité, recto et verso</small></span><svg viewBox="0 0 9 15" aria-hidden="true"><path d="M1.5 1.5l6 6-6 6"/></svg></a></li>
+          <li><a class="doc" href="pieces/ma-07-promesse-embauche.pdf" data-title="Promesse d&#x27;embauche" data-who="Marie-Ange Vogel"><img src="assets/apercus/ma-07-promesse-embauche.webp" alt="" width="620" height="877" loading="lazy"><span><b>Promesse d&#x27;embauche</b><small>CDI chez AR-C, signée le 04/12/2026</small></span><svg viewBox="0 0 9 15" aria-hidden="true"><path d="M1.5 1.5l6 6-6 6"/></svg></a></li>
           <li><a class="doc" href="pieces/ma-02-hebergement.pdf" data-title="Attestation d&#x27;hébergement" data-who="Marie-Ange Vogel"><img src="assets/apercus/ma-02-hebergement.webp" alt="" width="620" height="877" loading="lazy"><span><b>Attestation d&#x27;hébergement</b><small>Chez sa mère, à Nice</small></span><svg viewBox="0 0 9 15" aria-hidden="true"><path d="M1.5 1.5l6 6-6 6"/></svg></a></li>
           <li><a class="doc" href="pieces/ma-03-situation.pdf" data-title="Situation professionnelle" data-who="Marie-Ange Vogel"><img src="assets/apercus/ma-03-situation.webp" alt="" width="620" height="877" loading="lazy"><span><b>Situation professionnelle</b><small>Attestation France Travail du 08/12/2026</small></span><svg viewBox="0 0 9 15" aria-hidden="true"><path d="M1.5 1.5l6 6-6 6"/></svg></a></li>
           <li><a class="doc" href="pieces/ma-04-ressources.pdf" data-title="Justificatifs de revenus" data-who="Marie-Ange Vogel"><img src="assets/apercus/ma-04-ressources.webp" alt="" width="620" height="877" loading="lazy"><span><b>Justificatifs de revenus</b><small>Attestation de paiement France Travail</small></span><svg viewBox="0 0 9 15" aria-hidden="true"><path d="M1.5 1.5l6 6-6 6"/></svg></a></li>
@@ -378,14 +428,7 @@ h3{font-weight:600;font-size:clamp(23px,2.2vw,28px);line-height:1.2;letter-spaci
           <li><a class="doc" href="pieces/ma-06-garantie-visale.pdf" data-title="Garantie Visale" data-who="Marie-Ange Vogel"><img src="assets/apercus/ma-06-garantie-visale.webp" alt="" width="620" height="877" loading="lazy"><span><b>Garantie Visale</b><small>Visa V11902405054</small></span><svg viewBox="0 0 9 15" aria-hidden="true"><path d="M1.5 1.5l6 6-6 6"/></svg></a></li>
         </ul>
       </div>
-      <button class="apercu" type="button" id="apercu" tabindex="-1" aria-hidden="true"><span class="feuille"><img class="vu" src="assets/apercus/complet.webp" alt=""><img alt=""></span></button>
-    </div>
-    <div class="carte complet">
-      <div><h3>Le dossier complet</h3><p class="gris">Tous nos documents dans un seul PDF de 27 pages</p></div>
-      <div class="outils">
-        <a class="btn lire" id="complet" href="Dossier_location_Cogordan_Vogel.pdf" data-title="Dossier complet" data-who="Alexandre et Marie-Ange">Lire</a>
-        <a class="btn clair" id="telecharger" href="Dossier_location_Cogordan_Vogel.pdf" download="Dossier location Cogordan Vogel.pdf">Télécharger</a>
-      </div>
+      <button class="apercu" type="button" id="apercu" tabindex="-1" aria-hidden="true"><span class="feuille"><img class="vu" alt=""><img alt=""></span></button>
     </div>
     <div class="carte complet">
       <div><h3>Vérifié par DossierFacile</h3><p class="gris">Le dossier d'Alexandre est contrôlé par ce service de l'État. Code d'accès : <b style="color:var(--encre);font-weight:600">COG</b></p></div>
@@ -399,9 +442,9 @@ h3{font-weight:600;font-size:clamp(23px,2.2vw,28px);line-height:1.2;letter-spaci
   <div class="titre"><div class="wrap"><h2>Organisons une visite.</h2></div></div>
   <div class="wrap">
     <div class="cartes">
-      <div class="carte"><h3>Alexandre</h3><a class="tel" href="tel:+33769951553">07 69 95 15 53</a><a class="mail" href="mailto:alexandre.cogordan@icloud.com">alexandre.cogordan@icloud.com</a>
+      <div class="carte"><h3>Alexandre</h3><a class="tel copiable" href="tel:+33769951553" data-bulle="Copier">07 69 95 15 53</a><a class="mail copiable" href="mailto:alexandre.cogordan@icloud.com" data-bulle="Copier">alexandre.cogordan@icloud.com</a>
         <div class="boutons"><a class="btn" href="tel:+33769951553">Appeler</a><a class="btn clair" href="mailto:alexandre.cogordan@icloud.com">Écrire</a></div></div>
-      <div class="carte"><h3>Marie-Ange</h3><a class="tel" href="tel:+33669967863">06 69 96 78 63</a><a class="mail" href="mailto:vogelmarieange9@gmail.com">vogelmarieange9@gmail.com</a>
+      <div class="carte"><h3>Marie-Ange</h3><a class="tel copiable" href="tel:+33669967863" data-bulle="Copier">06 69 96 78 63</a><a class="mail copiable" href="mailto:vogelmarieange9@gmail.com" data-bulle="Copier">vogelmarieange9@gmail.com</a>
         <div class="boutons"><a class="btn" href="tel:+33669967863">Appeler</a><a class="btn clair" href="mailto:vogelmarieange9@gmail.com">Écrire</a></div></div>
     </div>
   </div>
@@ -455,7 +498,7 @@ h3{font-weight:600;font-size:clamp(23px,2.2vw,28px);line-height:1.2;letter-spaci
       ciel.style.background = `linear-gradient(${rgb(teinte(q + E, 1))},${rgb(teinte(q, 1))} ${ZONE * 50}%,${rgb(teinte(q - E, 1))} ${ZONE * 100}%,${rgb(teinte(p, 2))} 92%)`;
       T.lisiere = (q + E - bascule) / (2 * E) * ZONE * haut; // hauteur atteinte par la nuit, en pixels
       const y = borne(T.lisiere - yTitre, 0, hTitre);
-      titre.style.clipPath = `inset(${y || -20}px -20px -20px)`; titreNuit.style.clipPath = y < hTitre ? `inset(-20px -20px ${y ? hTitre - y : hTitre + 20}px)` : 'inset(-20px)';
+      titre.style.clipPath = `inset(${y < hTitre ? y || -50 : hTitre + 50}px -50px -50px)`; titreNuit.style.clipPath = y < hTitre ? `inset(-50px -50px ${y ? hTitre - y : hTitre + 50}px)` : 'inset(-50px)';
       const encre = 1 - part(p, .02, .3); T.textes[0].forEach(x => { if (x.tagName === 'P') x.style.color = `rgb(${[106, 106, 112].map(v => Math.round(v * encre))})`; });
       voile.style.opacity = .66 * p;
       feux.forEach(([e, a, b, garde]) => e.style.opacity = garde ? 1 : doux(part(p, a, b)));
@@ -561,12 +604,12 @@ h3{font-weight:600;font-size:clamp(23px,2.2vw,28px);line-height:1.2;letter-spaci
   demo.querySelectorAll('[role=tab]').forEach((b, i) => ['click', 'keyup'].forEach(n => b.addEventListener(n, ev => { if (n === 'keyup' && !ev.key.startsWith('Arrow')) return; clique = true; tracerClic(i); })));
   const casDepart = () => { clique = false; cas(avecFleches() ? 1 : 0); tracerDefilement(); };
   casDepart(); document.addEventListener('options', casDepart);
-  const locataire = onglets($('da').parentNode, i => { $('la').hidden = i !== 0; $('lm').hidden = i !== 1; montrer(null); });
+  const locataire = onglets($('da').parentNode, i => { $('la').hidden = i !== 0; $('lm').hidden = i !== 1; montrer(docs.find(d => d.matches(i ? '[href*="promesse"]' : '[href$="/06-garantie-visale.pdf"]'))); });
 
   // Aperçu au survol, sur ordinateur
   function montrer(doc) {
-    const zone = $('apercu'), src = doc ? doc.querySelector('img').src : zone.dataset.base || (zone.dataset.base = zone.querySelector('img').src);
-    zone.cible = doc || $('complet');
+    const zone = $('apercu'), src = doc.querySelector('img').src;
+    zone.cible = doc;
     docs.forEach(d => d.classList.toggle('actif', d === doc));
     const [a, b] = zone.querySelectorAll('img'), avant = a.classList.contains('vu') ? a : b, apres = avant === a ? b : a;
     if (avant.src === src) return;
@@ -583,6 +626,22 @@ h3{font-weight:600;font-size:clamp(23px,2.2vw,28px);line-height:1.2;letter-spaci
     catch { const z = document.createElement('textarea'); z.value = b.dataset.num; document.body.append(z); z.select(); ok = document.execCommand('copy'); z.remove(); b.focus(); }
     b.textContent = ok ? 'Copié' : b.dataset.num; setTimeout(() => b.textContent = 'Copier', 1800);
   });
+
+  // Sur ordinateur, un clic sur un numéro ou un e-mail le copie. Au doigt, il appelle ou ouvre la messagerie.
+  document.querySelectorAll('.copiable').forEach(a => a.addEventListener('click', async ev => {
+    if (!matchMedia('(hover:hover) and (pointer:fine)').matches || !ev.detail) return;
+    ev.preventDefault();
+    const v = a.textContent.replace(/\u00a0/g, ' ').trim(); let ok = true;
+    try { await navigator.clipboard.writeText(v); } catch { const z = document.createElement('textarea'); z.value = v; document.body.append(z); z.select(); ok = document.execCommand('copy'); z.remove(); }
+    if (!ok) { location.href = a.href; return; }
+    a.dataset.bulle = 'Copié'; a.classList.add('fait'); setTimeout(() => { a.classList.remove('fait'); setTimeout(() => a.dataset.bulle = 'Copier', 220); }, 1400);
+  }));
+
+  // « Voir le dossier » : la carte du dossier complet s'éclaire à l'arrivée
+  const vedette = $('vedette'); let appel = false;
+  document.addEventListener('click', ev => { if (ev.target.closest('a[href="#documents"]')) { appel = true; vedette.classList.remove('eclaire'); regard.unobserve(vedette); regard.observe(vedette); } });
+  const regard = new IntersectionObserver(l => { if (appel && l.at(-1).isIntersecting) { appel = false; vedette.classList.add('eclaire'); } }, { threshold: .6 });
+  regard.observe(vedette); vedette.addEventListener('animationend', () => vedette.classList.remove('eclaire'));
 
   // Lecture d'un document
   const message = t => { pages.innerHTML = ''; const p = document.createElement('p'); p.textContent = t; pages.append(p); };
